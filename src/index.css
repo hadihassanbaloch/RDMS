@@ -1,0 +1,181 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Enterprise Document Management Color System */
+    --background: 0 0% 96%;
+    --foreground: 0 0% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 15%;
+
+    /* Primary Teal Palette */
+    --primary: 197 44% 25%;        /* #214f5e */
+    --primary-foreground: 0 0% 100%;
+    --primary-light: 185 74% 44%;   /* #13c1c7 */
+    --primary-hover: 197 44% 30%;
+
+    /* Secondary Warm Palette */
+    --secondary: 36 22% 71%;        /* #dac8af */
+    --secondary-foreground: 0 0% 15%;
+    --secondary-light: 50 15% 85%;  /* #dddcd0 */
+    --secondary-muted: 200 20% 80%; /* #c6d0d6 */
+
+    /* Accent Purple */
+    --accent: 275 42% 71%;          /* #c396db */
+    --accent-foreground: 0 0% 15%;
+    --accent-light: 275 42% 85%;
+    
+    /* Accent 1 - Light Purple */
+    --accent-1: 285 15% 95%;        /* #d5ced9 */
+    --accent-1-foreground: 285 1% 15%;
+
+    /* Neutral Grays */
+    --muted: 0 0% 96%;              /* #f4f4f4 */
+    --muted-foreground: 0 0% 53%;   /* #868686 */
+    --muted-dark: 0 0% 35%;         /* #585858 */
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 200 20% 85%;
+    --input: 0 0% 100%;
+    --ring: 197 44% 25%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 197 44% 8%;
+    --foreground: 0 0% 95%;
+
+    --card: 197 44% 12%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 197 44% 12%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 185 74% 44%;
+    --primary-foreground: 0 0% 10%;
+    --primary-light: 185 74% 54%;
+    --primary-hover: 185 74% 40%;
+
+    --secondary: 36 22% 25%;
+    --secondary-foreground: 0 0% 95%;
+    --secondary-light: 50 15% 20%;
+    --secondary-muted: 200 20% 25%;
+
+    --accent: 275 42% 55%;
+    --accent-foreground: 0 0% 95%;
+    --accent-light: 275 42% 35%;
+    
+    --accent-1: 285 15% 25%;        /* Dark mode version */
+    --accent-1-foreground: 0 0% 95%;
+
+    --muted: 197 44% 15%;
+    --muted-foreground: 0 0% 65%;
+    --muted-dark: 0 0% 45%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 95%;
+
+    --border: 197 44% 20%;
+    --input: 197 44% 15%;
+    --ring: 185 74% 44%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-muted;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-muted-foreground/30 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground/50;
+  }
+}
+
+@layer components {
+  /* Glass morphism utilities */
+  .glass-panel {
+    @apply bg-card/80 backdrop-blur-sm border border-border/50;
+  }
+
+  .glass-overlay {
+    @apply bg-background/95 backdrop-blur-md;
+  }
+
+  /* Enterprise status badges */
+  .status-pending {
+    @apply bg-amber-50 text-amber-700 border-amber-200;
+  }
+
+  .status-approved {
+    @apply bg-emerald-50 text-emerald-700 border-emerald-200;
+  }
+
+  .status-revision {
+    @apply bg-red-50 text-red-700 border-red-200;
+  }
+
+  /* Document hover effects */
+  .document-item {
+    @apply transition-all duration-200 hover:bg-muted/50 hover:shadow-sm;
+  }
+
+  /* Navigation animations */
+  .nav-item {
+    @apply transition-all duration-150 hover:bg-accent-1 hover:text-primary;
+  }
+}
